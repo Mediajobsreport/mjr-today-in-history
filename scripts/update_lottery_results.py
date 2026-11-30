@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 from datetime import datetime, timezone
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -16,6 +17,57 @@ DATASETS = {
     "powerball": "d6yy-54nr",
     "mega_millions": "5xaw-6ayf",
 }
+ESTIMATE_URL = "https://www.texaslottery.com/export/sites/lottery/Games/index.html"
+
+
+class LotteryPage(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.text = []
+        self.skip = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag in {"script", "style"}:
+            self.skip = True
+        elif not self.skip and tag in {"h1", "h3", "p", "div", "hr"}:
+            self.text.append("\n")
+
+    def handle_endtag(self, tag):
+        if tag in {"script", "style"}:
+            self.skip = False
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.text.append(data)
+
+
+def fetch_estimates() -> dict:
+    with urlopen(ESTIMATE_URL, timeout=30) as response:
+        page = LotteryPage()
+        page.feed(response.read().decode("utf-8", errors="replace"))
+    sections = re.split(r"Latest Results for (Powerball|Mega Millions|Lotto Texas)", "".join(page.text))
+    amount = r"(\$[\d,.]+\s+(?:Million|Billion))"
+    estimates = {}
+    for game, key in (("Powerball", "powerball"), ("Mega Millions", "mega_millions")):
+        if game not in sections[1::2]:
+            continue
+        section = sections[sections.index(game) + 1]
+        match = re.search(
+            r"Annuitized Jackpot for\s+(\d{1,2}/\d{1,2}/\d{4}):\s*"
+            + amount + r"\s+Est\. Cash Value:\s*" + amount,
+            section,
+            re.IGNORECASE,
+        )
+        if match:
+            draw_date, jackpot, cash = match.groups()
+            estimates[key] = {
+                "draw_date": datetime.strptime(draw_date, "%m/%d/%Y").date().isoformat(),
+                "jackpot": jackpot,
+                "cash": cash,
+            }
+    if len(estimates) != len(DATASETS):
+        print("Some Texas Lottery estimates were unavailable.")
+    return estimates
 
 
 def fetch_latest(dataset_id: str) -> dict:
@@ -72,6 +124,7 @@ def fetch_latest(dataset_id: str) -> dict:
 
 
 def main() -> None:
+    old = json.loads(OUTPUT.read_text(encoding="utf-8")) if OUTPUT.exists() else {}
     payload = {
         "source": "New York State Gaming Commission via NY Open Data",
         "datasets": DATASETS,
@@ -81,13 +134,19 @@ def main() -> None:
             "mega_millions": fetch_latest(DATASETS["mega_millions"]),
         },
     }
+    try:
+        estimates = fetch_estimates()
+    except (OSError, ValueError) as error:
+        print(f"Texas Lottery estimates unavailable: {error}")
+        estimates = {}
+
+    payload["estimate_source"] = ESTIMATE_URL
+    payload["estimates"] = {**old.get("estimates", {}), **estimates}
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    if OUTPUT.exists():
-        old = json.loads(OUTPUT.read_text(encoding="utf-8"))
-        if old.get("games") == payload["games"]:
-            print("NY Open Data has no new lottery results; feed unchanged.")
-            return
+    if all(old.get(key) == payload[key] for key in ("games", "estimates", "estimate_source")):
+        print("Lottery results and estimates are unchanged.")
+        return
 
     OUTPUT.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     print(f"Updated {OUTPUT.relative_to(ROOT)} with the latest draw results.")
