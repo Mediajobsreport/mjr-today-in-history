@@ -4,18 +4,30 @@
     "powerball": "d6yy-54nr",
     "mega_millions": "5xaw-6ayf"
   },
-  "checked_at": "2026-12-08T15:07:34+00:00",
+  "checked_at": "2026-12-10T03:02:35+00:00",
   "games": {
     "powerball": {
       "draw_date": "2026-12-07",
-      "numbers": [3, 6, 19, 60, 69],
+      "numbers": [
+        3,
+        6,
+        19,
+        60,
+        69
+      ],
       "special": 19,
-      "multiplier": "3×"
+      "multiplier": "3\u00d7"
     },
     "mega_millions": {
-      "draw_date": "2026-12-04",
-      "numbers": [10, 17, 23, 33, 49],
-      "special": 13,
+      "draw_date": "2026-12-08",
+      "numbers": [
+        29,
+        32,
+        42,
+        45,
+        57
+      ],
+      "special": 15,
       "multiplier": "Not posted"
     }
   },
@@ -27,9 +39,9 @@
       "cash": "$53 Million"
     },
     "mega_millions": {
-      "draw_date": "2026-12-08",
-      "jackpot": "$781 Million",
-      "cash": "$328 Million"
+      "draw_date": "2026-12-11",
+      "jackpot": "$50 Million",
+      "cash": "$20.9 Million"
     }
   }
 }
