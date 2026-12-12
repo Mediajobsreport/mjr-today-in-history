@@ -4,7 +4,7 @@
     "powerball": "d6yy-54nr",
     "mega_millions": "5xaw-6ayf"
   },
-  "checked_at": "2026-12-11T05:52:54+00:00",
+  "checked_at": "2026-12-12T05:53:09+00:00",
   "games": {
     "powerball": {
       "draw_date": "2026-12-09",
@@ -39,9 +39,9 @@
       "cash": "$8.4 Million"
     },
     "mega_millions": {
-      "draw_date": "2026-12-11",
-      "jackpot": "$50 Million",
-      "cash": "$20.9 Million"
+      "draw_date": "2026-12-15",
+      "jackpot": "$60 Million",
+      "cash": "$25.4 Million"
     }
   }
 }
