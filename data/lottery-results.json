@@ -4,7 +4,7 @@
     "powerball": "d6yy-54nr",
     "mega_millions": "5xaw-6ayf"
   },
-  "checked_at": "2026-12-16T05:57:46+00:00",
+  "checked_at": "2026-12-16T21:04:33+00:00",
   "games": {
     "powerball": {
       "draw_date": "2026-12-14",
@@ -19,15 +19,15 @@
       "multiplier": "2\u00d7"
     },
     "mega_millions": {
-      "draw_date": "2026-12-11",
+      "draw_date": "2026-12-15",
       "numbers": [
         10,
-        19,
-        33,
-        40,
-        41
+        22,
+        24,
+        58,
+        60
       ],
-      "special": 1,
+      "special": 6,
       "multiplier": "Not posted"
     }
   },
