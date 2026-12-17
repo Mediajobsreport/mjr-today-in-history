@@ -4,18 +4,18 @@
     "powerball": "d6yy-54nr",
     "mega_millions": "5xaw-6ayf"
   },
-  "checked_at": "2026-12-16T21:04:33+00:00",
+  "checked_at": "2026-12-17T17:55:37+00:00",
   "games": {
     "powerball": {
-      "draw_date": "2026-12-14",
+      "draw_date": "2026-12-16",
       "numbers": [
         1,
-        2,
-        49,
-        55,
-        56
+        12,
+        15,
+        28,
+        67
       ],
-      "special": 11,
+      "special": 16,
       "multiplier": "2\u00d7"
     },
     "mega_millions": {
@@ -34,9 +34,9 @@
   "estimate_source": "https://www.texaslottery.com/export/sites/lottery/Games/index.html",
   "estimates": {
     "powerball": {
-      "draw_date": "2026-12-16",
-      "jackpot": "$43 Million",
-      "cash": "$18.4 Million"
+      "draw_date": "2026-12-19",
+      "jackpot": "$60 Million",
+      "cash": "$25.7 Million"
     },
     "mega_millions": {
       "draw_date": "2026-12-18",
